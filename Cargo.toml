@@ -1,0 +1,54 @@
+[package]
+name = "smol-rs"
+version = "0.1.0"
+edition = "2021"
+description = "A Rust library for running inference on ONNX and OpenVINO models with generative AI capabilities"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]  # Enable both WASM and native compilation
+
+[[bin]]
+name = "vlm_test"
+path = "tests/vlm_test.rs"
+
+[[bin]]
+name = "tokenizer_test"
+path = "tests/tokenizer_test.rs"
+
+[[bin]]
+name = "smol_lm_test"
+path = "tests/smol_lm_test.rs"
+
+[dependencies]
+# Core ML dependencies
+candle-core = { version = "0.9.1", features = ["default"] }
+candle-nn = { version = "0.9.1", features = ["default"] }
+tokenizers = { version = "0.15.0", features = ["http"] }
+safetensors = "0.4.0"
+
+# WASM support
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Worker", "Response", "Window"] }
+wasm-bindgen-futures = "0.4"
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# Serialization & utilities
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "1.0"
+rand = "0.9.1"
+
+
+[features]
+default = ["cpu"]
+cpu = []
+cuda = ["candle-core/cuda", "candle-nn/cuda"]
+wasm = []  # WASM-specific optimizations
+
+[dev-dependencies]
+anyhow = "1.0"
+tokio-test = "0.4"

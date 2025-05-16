@@ -1,0 +1,3 @@
+/target
+tests/vlm_test.rs
+tests/vlm_test_cargo.toml
